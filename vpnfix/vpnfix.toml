@@ -1,0 +1,53 @@
+# VPN Network Fixer Configuration
+# Place this file in the same directory as vpnfix.exe
+
+# FortiClient VPN Profile
+# Fixes subnet conflict with home network (192.168.1.0/24)
+[forti]
+name = "Office FortiClient VPN"
+description = "Fix subnet conflict with home network (192.168.1.0/24)"
+
+  [forti.routes]
+  gateway = "192.168.1.203"
+  ips = ["192.168.1.133", "192.168.1.134"]
+
+# Cisco AnyConnect VPN Profile
+# Fixes connection issues on home WiFi
+[cisco]
+name = "Cisco AnyConnect VPN"
+description = "Fix connection issues on home WiFi"
+
+  [cisco.dns]
+  adapter = "Wi-Fi"
+  servers = ["8.8.8.8", "8.8.4.4"]
+
+  [cisco.mtu]
+  adapter = "Wi-Fi"
+  value = 1400
+
+  [cisco.disable_adapters]
+  names = ["VMware Network Adapter VMnet1", "VMware Network Adapter VMnet8"]
+
+# Full Example Profile (demonstrating all options)
+[full-example]
+name = "Full Configuration Example"
+description = "Demonstrates all available configuration options"
+
+  # Add static routes for specific IPs through a gateway
+  [full-example.routes]
+  gateway = "10.0.0.1"
+  ips = ["192.168.100.1", "192.168.100.2", "192.168.100.3"]
+
+  # Set static DNS servers on an adapter
+  [full-example.dns]
+  adapter = "Ethernet"
+  servers = ["1.1.1.1", "1.0.0.1"]
+
+  # Adjust MTU for VPN compatibility
+  [full-example.mtu]
+  adapter = "Ethernet"
+  value = 1400
+
+  # Disable conflicting network adapters
+  [full-example.disable_adapters]
+  names = ["VirtualBox Host-Only Network", "Hyper-V Virtual Ethernet Adapter"]
